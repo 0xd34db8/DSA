@@ -35,7 +35,7 @@ node* deleteBST(node* root, int val){
         // 2 child
         if(root->left != nullptr && root->right != nullptr){
             int minNode = minBST(root->right) -> data;
-            root->data = minNode;
+            root->val = minNode;
             root->right = deleteBST(root->right, minNode);
             return root;
         }
@@ -64,6 +64,7 @@ node* deleteBST(node* root, int val){
 ### No Child
 
 Just delete the node
+and return nullptr (so the parent's pointer is cleared)
 
 ### 1 Child
 
@@ -113,7 +114,7 @@ Because `60` is the `next greater value` after `50` in BST order:
 
   So `60` can safely replace `50` without breaking the BST ordering.
 
-  => Replace the value, not the node `root->data = minNode;`
+  => Replace the value, not the node `root->val = minNode;`
 
   ```plaintext
   Before:                  After:
