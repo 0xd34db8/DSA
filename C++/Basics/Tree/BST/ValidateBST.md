@@ -1,16 +1,15 @@
 ### Algorithm
 
-- Create a variable to store the previously visited node, initially set to null.
+- an emptry tree is a valid BST
+- check left subtree:
+  - Recursively check the left subtree.
 
-- Perform a recursive inorder traversal starting from the root.
+Check right subtree:
 
-- Traverse the left subtree. If it returns false, propagate the false result upwards.
-
-- Check the current node against the previously visited node. If the current node value is less than or equal to the previous value, return false.
-
-- Update the previously visited node to be the current node.
-
-- Traverse the right subtree and return its result.
+- Compare the current node with the previously visited node to ensure strictly increasing order.
+- Preserve the current root in prev.
+- Recursively traverse the right subtree.
+- Continue updating prev as inorder traversal progresses.
 
 ```cpp
 private:
@@ -29,11 +28,11 @@ public:
 
         /* check right subtree*/
 
-        // (step 3)
+        // is current node is greater than the previously visited node? (step 3)
         if(prev != nullptr && prev->val >= root->val)
             return false;
 
-        // preserve root before going right (step 1)
+        // update prev to the current node before going right (step 1)
         prev = root;
 
         // (step 2)
