@@ -1,6 +1,6 @@
 ### What is BST
 
-- Binary Search Tree = right side > root > left side
+- In a Binary Search Tree, `right side > root > left side`
 - **Inorder** of BST is always in **sorted order**
 
 ### Class & Constructor

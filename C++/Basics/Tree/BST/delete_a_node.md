@@ -34,11 +34,13 @@ node* deleteBST(node* root, int val){
 
         // 2 child
         if(root->left != nullptr && root->right != nullptr){
-            int minNode = minBST(root->right) -> data;
+            int minNode = minBST(root->right) -> val;
             root->val = minNode;
             root->right = deleteBST(root->right, minNode);
             return root;
         }
+
+        return root;
     }
 
 // =========================Not Found========================
