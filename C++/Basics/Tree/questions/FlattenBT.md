@@ -1,4 +1,4 @@
-### Optimized
+## Optimized
 
 ```cpp
 void flatten(TreeNode* root) {
@@ -37,7 +37,7 @@ void flatten(TreeNode* root) {
 
 4. Move to the next right node and repeat.
 
-#### Detailed Explanation
+### Detailed Explanation
 
 Suppose we have this tree:
 
@@ -73,7 +73,7 @@ The desired result is:
 
 **Iterate through the tree:**
 
-```
+```cpp
 while (curr != nullptr) {
 ```
 
@@ -81,7 +81,7 @@ Continue until we reach the end of the flattened tree.
 
 **Check whether a left subtree exists:**
 
-```
+```cpp
 if (curr->left != nullptr) {
 ```
 
@@ -91,7 +91,7 @@ Otherwise, we need to move the entire left subtree to the right.
 
 **Find the rightmost node of the left subtree:**
 
-```
+```cpp
 TreeNode* prev = curr->left;
 
 while (prev->right != nullptr)
@@ -107,7 +107,7 @@ Because we need to attach the original right subtree to the END of the left subt
 For example:
 
 ```
-       1
+       1    --->curr
       / \
      2   5
     / \
@@ -125,23 +125,13 @@ Now `prev->right == nullptr`.
 
 We've found the rightmost node.
 
-### **Step 5: Attach the original right subtree**
+**Attach the original right subtree**
 
 ```
 prev->right = curr->right;
 ```
 
-Before:
-
-```
-       1
-      / \
-     2   5
-    / \
-   3   4
-```
-
-After:
+Now:
 
 ```
        1
@@ -157,28 +147,12 @@ Node `4` now points to the original right subtree.
 
 **Important:** We haven't moved anything yet. We've just connected the two subtrees.
 
-### **Step 6: Move the left subtree to the right**
+**Move the left subtree to the right**
 
+```cpp
+curr->right = curr->left;   // The left subtree becomes the right subtree
+curr->left = nullptr;       // Remove the left pointer, as required by the problem
 ```
-curr->right = curr->left;
-curr->left = nullptr;
-```
-
-First:
-
-```
-curr->right = curr->left;
-```
-
-The left subtree becomes the right subtree.
-
-Then:
-
-```
-curr->left = nullptr;
-```
-
-We remove the left pointer, as required by the problem.
 
 Result:
 
@@ -192,9 +166,9 @@ Result:
           5
 ```
 
-### **Step 7: Move to the next node**
+**Move to the next node**
 
-```
+```cpp
 curr = curr->right;
 ```
 
@@ -202,7 +176,7 @@ Move forward along the right pointers.
 
 Since we've rearranged the tree, following `right` now effectively traverses the flattened preorder sequence.
 
-## **3. Complete dry run**
+### **Dry run**
 
 Consider:
 
@@ -269,7 +243,7 @@ Final flattened tree
 1 → 2 → 3 → 4 → 5 → 6
 ```
 
-## **4. Why does this produce preorder traversal?**
+**Why does this produce preorder traversal?**
 
 Preorder is:
 
@@ -291,20 +265,16 @@ Root → Entire Left Subtree → Entire Right Subtree
 
 Repeating this operation at every node produces preorder traversal.
 
-## **5. Complexity analysis**
+**Complexity**
 
 | Complexity | Value | Reason                                                                          |
 | ---------- | ----- | ------------------------------------------------------------------------------- |
 | Time       | O(N)  | Each node is processed, and rightmost nodes are traversed during rearrangement. |
 | Space      | O(1)  | Only two pointers, `curr` and `prev`, are used.                                 |
 
-**One important observation:** This is a Morris-style tree transformation. It avoids recursion and an auxiliary stack by modifying pointers directly.
+**NOTE** This is a Morris-style tree transformation. It avoids recursion and an auxiliary stack by modifying pointers directly.
 
-The real trick to remember:
-
-**Find the rightmost node of the left subtree → attach original right subtree → move left subtree to the right → continue.**
-
-### BruteForce
+## BruteForce
 
 ```cpp
 // 1)
